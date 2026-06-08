@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.simform.otel</groupId>
+    <artifactId>otel-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>otel-parent</name>
+    <description>Parent POM for the OpenTelemetry Java SDK blog demo</description>
+
+    <modules>
+        <module>otel-common</module>
+        <module>order-service</module>
+        <module>inventory-service</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <otel.instrumentation.bom.version>2.11.0</otel.instrumentation.bom.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Pins the OpenTelemetry API, SDK, exporters, Spring Boot starter,
+                 and all instrumentation artifacts to one mutually-compatible set. -->
+            <dependency>
+                <groupId>io.opentelemetry.instrumentation</groupId>
+                <artifactId>opentelemetry-instrumentation-bom</artifactId>
+                <version>${otel.instrumentation.bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Alpha BOM: pins the library-instrumentation artifacts that are not yet
+                 part of the stable BOM, e.g. opentelemetry-logback-mdc-1.0. -->
+            <dependency>
+                <groupId>io.opentelemetry.instrumentation</groupId>
+                <artifactId>opentelemetry-instrumentation-bom-alpha</artifactId>
+                <version>${otel.instrumentation.bom.version}-alpha</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>

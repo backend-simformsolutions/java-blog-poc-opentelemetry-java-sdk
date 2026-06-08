@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: order-service
+
+server:
+  port: 8080
+
+# --- OpenTelemetry (read by opentelemetry-spring-boot-starter) ---
+otel:
+  service:
+    name: order-service
+  resource:
+    attributes:
+      "[service.namespace]": simform
+      "[service.version]": 1.0.0
+      "[deployment.environment]": local
+  # W3C Trace Context is the propagation format on the wire.
+  propagators: tracecontext,baggage
+  traces:
+    exporter: otlp
+    # Sample every trace so the demo always shows a full waterfall.
+    # In production use parentbased_traceidratio with otel.traces.sampler.arg.
+    sampler: always_on
+  metrics:
+    exporter: otlp
+  logs:
+    # Logs are surfaced via MDC correlation in the console, not exported over OTLP.
+    exporter: none
+  exporter:
+    otlp:
+      endpoint: http://localhost:4317
+      protocol: grpc
+  metric:
+    export:
+      interval: 5000   # ms — short interval so metrics show up quickly in the demo
+
+# Where order-service finds inventory-service
+inventory:
+  base-url: http://localhost:8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

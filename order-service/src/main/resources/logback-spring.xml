@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Plain console appender. trace_id / span_id are read from the MDC,
+         which the OTel appender below populates from the active span. -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [trace_id=%X{trace_id:-} span_id=%X{span_id:-}] - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- OpenTelemetry MDC appender: copies trace_id / span_id of the current span
+         into the MDC, then delegates to the wrapped CONSOLE appender. -->
+    <appender name="OTEL" class="io.opentelemetry.instrumentation.logback.mdc.v1_0.OpenTelemetryAppender">
+        <appender-ref ref="CONSOLE"/>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="OTEL"/>
+    </root>
+
+</configuration>
